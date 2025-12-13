@@ -169,6 +169,7 @@ En dehors de cet intervalle, la valeur est remplacée par 80 BPM, choisie comme 
 
 Les valeurs validées peuvent ensuite être utilisées pour l’affichage
 ou pour la génération de notifications via Node-RED.
+//mettre le code ?
 
 
 ### Flow Node-RED – Conductivity (topic `homeTrainerCastres/Group1-A/Conductivity`)
@@ -178,6 +179,7 @@ La même logique de passe haut/passe bas a été appliquée à la conductivité.
 <p align="center">
   <img src="https://github.com/user-attachments/assets/d00644af-90d7-4ec0-a3c1-0415349d7066" width="900">
 </p>
+//mettre le code ?
 
 ### Flow Node-RED – Select User
 
@@ -185,7 +187,7 @@ La même logique de passe haut/passe bas a été appliquée à la conductivité.
   <img src="https://github.com/user-attachments/assets/7020aa2f-64c1-4f37-b8b7-a602507f0c81" width="900">
 </p>
 
-// EXPLIQUER RAPIDO
+// EXPLIQUER RAPIDO et mettre le code 
 
 ### Flow Node-RED – LancerMini-Jeu
 
@@ -193,13 +195,16 @@ La même logique de passe haut/passe bas a été appliquée à la conductivité.
   <img src="https://github.com/user-attachments/assets/ea2bb5e3-dba8-4ba3-b931-477797641470" width="900">
 </p>
 
-// EXPLIQUER RAPIDO
+// EXPLIQUER RAPIDO et mettre le code
 
 
 ### Description code principal 
 - explication code - seulement celles primordiales (visual studio et node red)
-- bien bien bien expliquer les passes haut et passe bas 
-- bien préciser les fonctions sanitaze et leur logique
+
+
+
+
+_**// ce que j'avais marqué dans mes notes, demande du prof :  bien bien bien expliquer les passes haut et passe bas, les fonctions sanitaze et leur logique + ne pas trop détailler le code - à voir dans les consignes**_
 
 
 
