@@ -122,12 +122,78 @@ L’écran est dirigé par le microcontrôleur à partir des informations reçue
 
 ### Schéma électrique simplifié   
 Le schéma électrique ci-dessous illustre les connexions principales entre le microcontrôleur, les capteurs et l’écran OLED.
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/aed76f8f-8430-4fd6-8cc9-46963b93d3dc" width="800">
+</p>
+<p align="center">
+  <em>Schéma électrique simplifié du module embarqué.</em>
+</p>
 
-( https://wokwi.com/, https://app.cirkitdesigner.com/project) 
+Pour ce qui est du capteur de conductivité, il possède une broche NC (Not Connected), non utilisée et volontairement laissée non connectée.connectée.
 
-### Screenshot flow
-s'articule autour de différentes fonctions 
+## Screenshot flow
+//phrase intro flow
 <img width="1579" height="870" alt="image" src="https://github.com/user-attachments/assets/5034797e-7d96-4765-bd3d-702d6f418068" />
+
+### Flow Node-RED – HeartBeat (topic `homeTrainerCastres/Group1-A/HeartBeat`)
+
+Cette partie du flow Node-Red traite les mesures de fréquence cardiaque (BPM) envoyées via MQTT.  
+Elle se découpe en deux étapes principales :
+- une étape de **sanitization** (nettoyage et validation des données),
+- une étape de **détection par seuils** pour le déclenchement de notifications.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/dde8a9a8-d65b-46e9-99a2-98414215038c" width="900">
+</p>
+
+Le MQTT reçoit des messages contenant la fréquence cardiaque (en battements par minute) dans `msg.payload`.
+
+#### Fonction *Sanitize* – Passe-bas / passe-haut 
+ 
+La fonction *Sanitize* joue le rôle d’un **passe-bas et passe-haut ** appliqué aux valeurs de fréquence cardiaque reçues via MQTT.
+Elle permet de :
+- convertir la donnée reçue en valeur entière,
+- filtrer les valeurs incohérentes ou impossibles (rôle de passe haut/passe bas),
+- éviter l’affichage de valeurs aberrantes dues au bruit ou à des erreurs de mesure.
+
+Une plage de valeurs comprise entre 0 et 250 BPM est considérée comme valide.
+- **Passe-bas : 0 BPM**  
+   Une valeur négative n’a pas de sens physiquement pour une fréquence cardiaque. Les valeurs inférieures à ce seuil sont donc considérées comme erronées.
+- **Passe-haut : 250 BPM**  
+   Une fréquence cardiaque supérieure à 250 BPM est rare voir impossible et incompatible avec un usage normal sur un Home Trainer.
+Les valeurs supérieures à ce seuil sont généralement causées par du bruit, par un mauvais positionnement du capteur, etc.
+
+En dehors de cet intervalle, la valeur est remplacée par 80 BPM, choisie comme valeur neutre afin de ne pas perturber les graphiques ni déclencher de fausses alertes.
+
+#### Système de notification – Seuils d’interprétation
+
+Les valeurs validées peuvent ensuite être utilisées pour l’affichage
+ou pour la génération de notifications via Node-RED.
+
+
+### Flow Node-RED – Conductivity (topic `homeTrainerCastres/Group1-A/Conductivity`)
+
+La même logique de passe haut/passe bas a été appliquée à la conductivité.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/d00644af-90d7-4ec0-a3c1-0415349d7066" width="900">
+</p>
+
+### Flow Node-RED – Select User
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7020aa2f-64c1-4f37-b8b7-a602507f0c81" width="900">
+</p>
+
+// EXPLIQUER RAPIDO
+
+### Flow Node-RED – LancerMini-Jeu
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ea2bb5e3-dba8-4ba3-b931-477797641470" width="900">
+</p>
+
+// EXPLIQUER RAPIDO
 
 
 ### Description code principal 
