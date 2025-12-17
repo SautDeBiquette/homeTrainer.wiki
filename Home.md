@@ -47,8 +47,7 @@ Le diagramme suivant présente un aperçu général de l'ensemble des intéracti
 
 (Réalisé sur https://app.diagrams.net/)
 
-Le microcontrôleur Arduino publie les données via un broker MQTT. Node-RED assure la réception, le traitement et la visualisation des données sur un dashboard, ainsi que l’envoi de commandes vers le
-module embarqué (capteur, microcontrôleur, écran oled). 
+Le microcontrôleur Arduino publie les données sur un serveur MQTT. Node-RED assure la réception, le traitement et la visualisation des données sur un dashboard, ainsi que l’envoi de commandes vers le module embarqué, toujours via le serveur MQTT (capteur, microcontrôleur, écran oled). 
 Un affichage local est également assuré par un écran OLED.
  
 ## Prérequis 
