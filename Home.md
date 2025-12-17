@@ -173,7 +173,9 @@ La même logique de passe haut/passe bas a été appliquée à la conductivité.
 <p align="center">
   <img src="https://github.com/user-attachments/assets/d00644af-90d7-4ec0-a3c1-0415349d7066" width="900">
 </p>
-//mettre le code ?
+
+//faut que tu mettes les valeurs charnières dans le dashboard, pour le coeur et pour la sudation
+// c'est les mêmes algos 
 
 ### Flow Node-RED – Select User
 
@@ -181,7 +183,9 @@ La même logique de passe haut/passe bas a été appliquée à la conductivité.
   <img src="https://github.com/user-attachments/assets/7020aa2f-64c1-4f37-b8b7-a602507f0c81" width="900">
 </p>
 
-// EXPLIQUER RAPIDO et mettre le code 
+Le dashboard, lors de son exécution, vient ouvrir et lire un fichier de configuration dans lequel est présent différents profils d'utilisateurs. 
+Lors de la sélection d'un utilisateur pour le mini-jeu, une variable globale est défini avec les données de l'utilisateur récupéré lors de la lecture.
+Ainsi donc, les valeurs charnières de la jauge de BPM vont changer en fonction du profil sélectioné (les messages d'erreurs vont eux aussi se déclencher aux différents pallier).
 
 ### Flow Node-RED – LancerMini-Jeu
 
@@ -189,14 +193,8 @@ La même logique de passe haut/passe bas a été appliquée à la conductivité.
   <img src="https://github.com/user-attachments/assets/ea2bb5e3-dba8-4ba3-b931-477797641470" width="900">
 </p>
 
-// EXPLIQUER RAPIDO et mettre le code
-
-
-### Description code principal 
-- explication code - seulement celles primordiales (visual studio et node red)
-
-
-
+Quand appuie sur lancer le mini-jeu, un décompte est effectué, simplement en envoyant des messages (5/4/3/2/1/run for your life) sur le serveur MQTT.
+L'arduino, à la réception de ces messages, les affiches sur l'écran OLED 
 
 _**// ce que j'avais marqué dans mes notes, demande du prof :  bien bien bien expliquer les passes haut et passe bas, les fonctions sanitaze et leur logique + ne pas trop détailler le code - à voir dans les consignes**_
 
