@@ -3,6 +3,7 @@
 ## Introduction 
 
 Dans le cadre du cours _"Capteurs sur le vivant"_, l'objectif était de développer un module basé sur un microcontrôleur, destiné à être intégré au projet du Home Trainer. Nous avons ainsi testé différents capteurs afin de constituer un ensemble fonctionnel et réutilisable pour la suite du projet.
+Il fallait ainsi utiliser plusieurs capteurs différents pour établir de leur utilité et leur fonctionnement. Nous avons aussi dû utiliser un capteur de santé.
 
 Ce wiki permet ainsi de montrer comment utiliser un ensemble de capteurs, dans notre cas un capteur de fréquence cardiaque et de conductivité, pour obtenir des données de santé exploitables. 
 
