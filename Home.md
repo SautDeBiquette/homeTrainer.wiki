@@ -56,11 +56,6 @@ Pour la mise en œuvre du projet et la prise en main des différents capteurs, n
 Cette partie regroupe les principales ressources que nous avons utilisés pour la création du prototype.
 
 ### Capteurs et actionneurs utilisés
-
-- liens vers les tutoriels d’installation de **Node-RED**  --> Etienneee je ne sais pas
-- liens vers la documentation du **broker MQTT** --> Etienneee je ne sais pas 
-
-### Capteurs et actionneurs utilisés
 - **Capteur de fréquence cardiaque KY-039**  
   https://www.gotronic.fr/pj2-sen-ky039hs-manual-21-05-19-2001.pdf?srsltid=AfmBOooDyIsL9gMpcBOZ8fpbqyUdrZHV6Ha296Hgeq6orVceqvzjuY3m
 
