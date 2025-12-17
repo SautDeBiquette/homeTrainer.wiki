@@ -144,7 +144,7 @@ Le MQTT reçoit des messages contenant la fréquence cardiaque (en battements pa
 
 #### Fonction *Sanitize* – Passe-bas / passe-haut 
  
-La fonction *Sanitize* joue le rôle d’un **passe-bas et passe-haut ** appliqué aux valeurs de fréquence cardiaque reçues via MQTT.
+La fonction *Sanitize* joue le rôle d’un **passe-bas et passe-haut** appliqué aux valeurs de fréquence cardiaque reçues via MQTT.
 Elle permet de :
 - convertir la donnée reçue en valeur entière,
 - filtrer les valeurs incohérentes ou impossibles (rôle de passe haut/passe bas),
