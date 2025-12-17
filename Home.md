@@ -35,8 +35,8 @@ Notre système mesure deux paramètres de santé :
 - la sudation
 
 Les valeurs sont dans un premier temps mesurées via les capteurs analogiques.
-Elles sont ensuite traitée par le Arduino avant d'être transmise via MQTT à un broker.
-Les données sont ensuite envoyées sur node-red, puis affichées sur l'écran OLED et le Dashboard.
+Elles sont ensuite traitée par le Arduino avant d'être transmise à un serveur MQTT.
+Les données sont ensuite récupérées par node-red, traitées une seconde fois, puis affichées sur l'écran OLED et le Dashboard.
 
 ### Diagramme général
 
