@@ -52,7 +52,7 @@ Un affichage local est également assuré par un écran OLED.
  
 ## Prérequis 
 
-Il faut impérativement avoir un node-red, ainsi qu'un accès à un broker MQTT
+Il faut impérativement avoir un serveur node-red, ainsi qu'un accès à un broker MQTT
 Pour la mise en œuvre du projet et la prise en main des différents capteurs, nous nous sommes appuyés sur plusieurs documentations existants.
 Cette partie regroupe les principales ressources que nous avons utilisés pour la création du prototype.
 
