@@ -52,6 +52,7 @@ Un affichage local est également assuré par un écran OLED.
  
 ## Prérequis 
 
+Il faut impérativement avoir un node-red, ainsi qu'un accès à un broker MQTT
 Pour la mise en œuvre du projet et la prise en main des différents capteurs, nous nous sommes appuyés sur plusieurs documentations existants.
 Cette partie regroupe les principales ressources que nous avons utilisés pour la création du prototype.
 
@@ -82,8 +83,6 @@ Deux capteurs de santé sont utilisés :
   Les pics du signal sont détectés afin d’identifier les battements. Le temps entre deux battements successifs permet de calculer la fréquence
   cardiaque en battements par minute (BPM).
 
-//mettre capture 'écran 
-
 -  **Capteur de conductivité de la peau Grove GSR**  
   Le capteur mesure la résistance électrique de la peau, indicateur de la sudation. La valeur analogique est également lue par le microcontrôleur.7
   Les valeurs sont exprimées en ohms.
@@ -93,14 +92,15 @@ Deux capteurs de santé sont utilisés :
 
 Les données sont transmises via le protocole **MQTT**.
 
-- Le microcontrôleur transmet les valeurs de fréquence cardiaque et de conductivité sur des topics MQTT.
-- Le broker MQTT joue le rôle d’intermédiaire entre le module embarqué et node-red.
+- Le module et node-red transmetent les valeurs de fréquence cardiaque et de conductivité sur des topics MQTT.
+- Le broker MQTT réceptionne les données publiées sur ses différents topic, et les partagent sur les topics "écoutés"
+- Le module et node-red peuvent "écouter" certains topics du broker MQTT pour récupérer les informations partagées par ce dernier.
 
 
 ### Visualisation avec Node-RED
 
 Node-RED est utilisé pour :
-- recevoir les données envoyées par le module embarqué,
+- recevoir les données envoyées par le module embarqué sur l'Arduino,
 - appliquer un traitement logiciel complémentaire (filtrage, mise en forme),
 - afficher les valeurs sur un **dashboard** (jauges, graphiques),
 - déclencher des notifications en fonction de seuils définis.
@@ -124,7 +124,7 @@ Le schéma électrique ci-dessous illustre les connexions principales entre le m
   <em>Schéma électrique simplifié du module embarqué.</em>
 </p>
 
-Pour ce qui est du capteur de conductivité, il possède une broche NC (Not Connected), non utilisée et volontairement laissée non connectée.connectée.
+Pour ce qui est du capteur de conductivité, il possède une broche NC (Not Connected), non utilisée et volontairement laissée non connectée.
 
 ## Screenshot flow
 //phrase intro flow
