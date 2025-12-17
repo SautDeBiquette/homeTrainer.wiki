@@ -127,7 +127,6 @@ Le schéma électrique ci-dessous illustre les connexions principales entre le m
 Pour ce qui est du capteur de conductivité, il possède une broche NC (Not Connected), non utilisée et volontairement laissée non connectée.
 
 ## Screenshot flow
-//phrase intro flow
 <img width="1579" height="870" alt="image" src="https://github.com/user-attachments/assets/5034797e-7d96-4765-bd3d-702d6f418068" />
 
 ### Flow Node-RED – HeartBeat (topic `homeTrainerCastres/Group1-A/HeartBeat`)
