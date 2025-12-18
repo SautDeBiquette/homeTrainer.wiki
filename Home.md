@@ -3,17 +3,23 @@
 ## Introduction 
 
 Dans le cadre du cours _"Capteurs sur le vivant"_, l'objectif était de développer un module basé sur un microcontrôleur, destiné à être intégré au projet du Home Trainer. Nous avons ainsi testé différents capteurs afin de constituer un ensemble fonctionnel et réutilisable pour la suite du projet.
-Il fallait ainsi utiliser plusieurs capteurs différents pour établir de leur utilité et leur fonctionnement. Nous avons aussi dû utiliser un capteur de santé.
+Il fallait ainsi utiliser plusieurs capteurs différents pour comprendre leur utilité et leur fonctionnement. Nous avons aussi dû utiliser au minimum un capteur de santé.
 
 Ce wiki permet ainsi de montrer comment utiliser un ensemble de capteurs, dans notre cas un capteur de fréquence cardiaque et de conductivité, pour obtenir des données de santé exploitables. 
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/d20f4d0e-886d-4680-8621-6e881aacacce" width="45%">
-  <img src="https://github.com/user-attachments/assets/5005944e-ff93-48ca-a147-0ad1d12dc97f" width="45%">
-</p>
-<p align="center">
-  <em>Prototype et dashboard Node-RED.</em>
-</p>
+<table>
+  <tr>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/d20f4d0e-886d-4680-8621-6e881aacacce" width="800" />
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/5005944e-ff93-48ca-a147-0ad1d12dc97f" width="800" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><em>Prototype</em></td>
+    <td align="center"><em>Dashboard Node-RED</em></td>
+  </tr>
+</table>
 
 
 ## Composants nécessaires
@@ -103,7 +109,7 @@ Node-RED est utilisé pour :
 - recevoir les données envoyées par le module embarqué sur l'Arduino,
 - appliquer un traitement logiciel complémentaire (filtrage, mise en forme),
 - afficher les valeurs sur un **dashboard** (jauges, graphiques),
-- déclencher des notifications en fonction de seuils définis.
+- déclencher des notifications sur le dashboard en fonction de seuils définis.
 
 ### Affichage sur écran OLED
 
