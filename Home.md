@@ -89,6 +89,7 @@ Deux capteurs de santé sont utilisés :
   Les pics du signal sont détectés afin d’identifier les battements. Le temps entre deux battements successifs permet de calculer la fréquence
   cardiaque en battements par minute (BPM).
 
+
 -  **Capteur de conductivité de la peau Grove GSR**  
   Le capteur mesure la résistance électrique de la peau, indicateur de la sudation. La valeur analogique est également lue par le microcontrôleur.
   Les valeurs sont exprimées en ohms.
