@@ -230,6 +230,8 @@ L'arduino, à la réception de ces messages, les affiches sur l'écran OLED.
 
 
 
+Merci pour votre temps de lecture !!  :)
+
 
 
 
