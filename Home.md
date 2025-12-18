@@ -3,7 +3,7 @@
 ## Introduction 
 
 Dans le cadre du cours _"Capteurs sur le vivant"_, l'objectif était de développer un module basé sur un microcontrôleur, destiné à être intégré au projet du Home Trainer. Nous avons ainsi testé différents capteurs afin de constituer un ensemble fonctionnel et réutilisable pour la suite du projet.
-Il fallait ainsi utiliser plusieurs capteurs différents pour comprendre leur utilité et leur fonctionnement. Nous avons aussi dû utiliser au minimum un capteur de santé.
+Il fallait ainsi utiliser plusieurs capteurs pour comprendre leur utilité et leur fonctionnement. La consigne était d'utiliser au minimum un capteur de santé.
 
 Ce wiki permet ainsi de montrer comment utiliser un ensemble de capteurs, dans notre cas un capteur de fréquence cardiaque et de conductivité, pour obtenir des données de santé exploitables. 
 <table>
@@ -31,7 +31,7 @@ Notre projet est composé de :
 - un capteur de sudation/conductivité Grove GSR (101020052)
 - un écran OLED Grove 0.96
 - un dashboard Node-RED
-- fils
+- de fils
 
 ## Project Overview
 
@@ -90,9 +90,9 @@ Deux capteurs de santé sont utilisés :
   cardiaque en battements par minute (BPM).
 
 -  **Capteur de conductivité de la peau Grove GSR**  
-  Le capteur mesure la résistance électrique de la peau, indicateur de la sudation. La valeur analogique est également lue par le microcontrôleur.7
+  Le capteur mesure la résistance électrique de la peau, indicateur de la sudation. La valeur analogique est également lue par le microcontrôleur.
   Les valeurs sont exprimées en ohms.
-//mettre capture 'écran 
+ 
 
 ### Communication via MQTT
 
@@ -119,7 +119,7 @@ En complément du dashboard, un affichage local est assuré par un écran OLED 0
 - affichage de messages du mini-jeu,
 
 L’écran est dirigé par le microcontrôleur à partir des informations reçues via MQTT (ou générées localement).
-//mettre capture 'écran 
+
 
 ### Schéma électrique simplifié   
 Le schéma électrique ci-dessous illustre les connexions principales entre le microcontrôleur, les capteurs et l’écran OLED.
@@ -165,12 +165,6 @@ Les valeurs supérieures à ce seuil sont généralement causées par du bruit, 
 
 En dehors de cet intervalle, la valeur est remplacée par 80 BPM, choisie comme valeur neutre afin de ne pas perturber les graphiques ni déclencher de fausses alertes.
 
-#### Système de notification – Seuils d’interprétation
-
-Les valeurs validées peuvent ensuite être utilisées pour l’affichage
-ou pour la génération de notifications via Node-RED.
-//mettre le code ?
-
 
 ### Flow Node-RED – Conductivity (topic `homeTrainerCastres/Group1-A/Conductivity`)
 
@@ -180,8 +174,26 @@ La même logique de passe haut/passe bas a été appliquée à la conductivité.
   <img src="https://github.com/user-attachments/assets/d00644af-90d7-4ec0-a3c1-0415349d7066" width="900">
 </p>
 
-//faut que tu mettes les valeurs charnières dans le dashboard, pour le coeur et pour la sudation
-// c'est les mêmes algos 
+
+### Système de notification – HeartBeat et Conductivity
+
+Pour ces 2 flow, une fois les valeurs validées, elles peuvent ensuite être utilisées pour l’affichage
+ou pour la génération de notifications via Node-RED.
+
+Nous avons ainsi du déterminer des valeurs seuils pour lesquelles des messages adaptés étaient affichés :
+Fréquence Cardiaque : 
+- Fréquence < 30 --> message affiché "Warning, HeartBeat is way too low !"
+- 30 < Fréquence < 50 --> message affiché "You might be sleeping"
+- 120 < Fréquence < 200 --> message affiché "Keep exercising, it's good for your health"
+- Fréquence > 200 --> message affiché "Warning, HeartBeat is way too high !"
+
+
+Conductivité : 
+- Conductivité < 100 --> message affiché "LIAAAAR"
+- Conductivité > 1000 --> message affiché "cHILL AS A DEAD CORPSE"
+
+Pour le choix de ces valeurs, nous les avons choisi en fonction des moyennes 
+
 
 ### Flow Node-RED – Select User
 
@@ -191,7 +203,7 @@ La même logique de passe haut/passe bas a été appliquée à la conductivité.
 
 Le dashboard, lors de son exécution, vient ouvrir et lire un fichier de configuration dans lequel est présent différents profils d'utilisateurs. 
 Lors de la sélection d'un utilisateur pour le mini-jeu, une variable globale est défini avec les données de l'utilisateur récupéré lors de la lecture.
-Ainsi donc, les valeurs charnières de la jauge de BPM vont changer en fonction du profil sélectioné (les messages d'erreurs vont eux aussi se déclencher aux différents pallier).
+Ainsi donc, les valeurs charnières vont changer en fonction du profil sélectionné; les messages d'erreurs vont se déclencher aux différents pallier.
 
 ### Flow Node-RED – LancerMini-Jeu
 
@@ -199,10 +211,9 @@ Ainsi donc, les valeurs charnières de la jauge de BPM vont changer en fonction 
   <img src="https://github.com/user-attachments/assets/ea2bb5e3-dba8-4ba3-b931-477797641470" width="900">
 </p>
 
-Quand appuie sur lancer le mini-jeu, un décompte est effectué, simplement en envoyant des messages (5/4/3/2/1/run for your life) sur le serveur MQTT.
-L'arduino, à la réception de ces messages, les affiches sur l'écran OLED 
+Quand nous appuyons sur lancer le mini-jeu, un décompte est effectué, simplement en envoyant des messages (5/4/3/2/1/run for your life) sur le serveur MQTT.
+L'arduino, à la réception de ces messages, les affiches sur l'écran OLED.
 
-_**// ce que j'avais marqué dans mes notes, demande du prof :  bien bien bien expliquer les passes haut et passe bas, les fonctions sanitaze et leur logique + ne pas trop détailler le code - à voir dans les consignes**_
 
 
 
