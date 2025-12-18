@@ -17,7 +17,7 @@ L’architecture reposant sur MQTT et Node-RED facilite l’intégration de ce m
 Le nombre de capteurs utilisés dans ce projet était limité, mais c'était suffisant car leur mise en œuvre et surtout l'exploitation de leurs données étaient déjà une charge de travail importante.
 
 D’un point de vue logiciel, des améliorations pourraient être apportées au traitement des données, notamment :
-- un filtrage plus pertinent et plus poussés. Nous avons choisi des valeurs qui nous semblaient cohérentes, nous aurions pu pousser l'analyse plus loin.
+- un filtrage plus pertinent. Nous avons choisi des valeurs qui nous semblaient cohérentes, nous aurions pu pousser l'analyse plus loin.
 - une personnalisation des seuils selon l’utilisateur,
 - une exploitation plus poussée des données après la séance.
 
