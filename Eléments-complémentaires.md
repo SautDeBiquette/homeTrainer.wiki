@@ -8,7 +8,7 @@ Cela permettrait à l’utilisateur de poser naturellement ses doigts sur les ca
 Notre module est conçu pour un utilisateur à la fois. 
 Les données de fréquence cardiaque et de conductivité de la peau permettraient par exemple un suivi en temps réel de l’effort pendant la séance,
 
-L’architecture reposant sur MQTT et Node-RED facilite l’intégration de ce module dans un système plus large, en complément d’autres modules développées par les autres groupes (par exemple l'authentification via Carte Etudiante).
+L’architecture reposant sur MQTT et Node-RED facilite l’intégration de ce module dans un système plus large, en complément d’autres modules développées par les autres groupes (par exemple l'authentification via Carte Etudiante pour la connexion au mini-jeu).
 
 
 ## Ouverture – Améliorations possibles et perspectives
