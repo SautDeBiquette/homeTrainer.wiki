@@ -181,6 +181,7 @@ Pour ces 2 flow, une fois les valeurs validées, elles peuvent ensuite être uti
 ou pour la génération de notifications via Node-RED.
 
 Nous avons ainsi du déterminer des valeurs seuils pour lesquelles des messages adaptés étaient affichés :
+
 Fréquence Cardiaque : 
 - Fréquence < 30 --> message affiché "Warning, HeartBeat is way too low !"
 - 30 < Fréquence < 50 --> message affiché "You might be sleeping"
@@ -192,7 +193,7 @@ Conductivité :
 - Conductivité < 100 --> message affiché "LIAAAAR"
 - Conductivité > 1000 --> message affiché "cHILL AS A DEAD CORPSE"
 
-Pour le choix de ces valeurs, nous les avons choisi en fonction des moyennes 
+Pour le choix de ces valeurs, nous les avons choisi en fonction de nos propres constantes vitales et en fonction des moyennes trouvées sur internet.
 
 
 ### Flow Node-RED – Select User
