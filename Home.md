@@ -89,11 +89,19 @@ Deux capteurs de santé sont utilisés :
   Les pics du signal sont détectés afin d’identifier les battements. Le temps entre deux battements successifs permet de calculer la fréquence
   cardiaque en battements par minute (BPM).
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/53d76a5d-bcb9-4c15-b317-039aa532f041" width="500">
+</p>
 
 -  **Capteur de conductivité de la peau Grove GSR**  
   Le capteur mesure la résistance électrique de la peau, indicateur de la sudation. La valeur analogique est également lue par le microcontrôleur.
   Les valeurs sont exprimées en ohms.
  
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/43eaf21f-cc0d-44b4-a6ce-8ddada418024" width="500">
+</p>
+
 
 ### Communication via MQTT
 
@@ -118,6 +126,10 @@ En complément du dashboard, un affichage local est assuré par un écran OLED 0
 
 - affichage de l’utilisateur sélectionné,
 - affichage de messages du mini-jeu,
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f2e45d18-5aec-4ccd-9b23-1e7491cef6a0" width="400">
+</p>
 
 L’écran est dirigé par le microcontrôleur à partir des informations reçues via MQTT (ou générées localement).
 
