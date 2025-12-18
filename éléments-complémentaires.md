@@ -23,12 +23,12 @@ Une perspective d’amélioration majeure concernerait la **qualité et la fiabi
 Le capteur de fréquence cardiaque, en particulier, nécessite :
 - une pression constante du doigt,
 - des conditions de luminosité favorables,
-ce qui rend son usage difficile et peu fiable pour une utilisation réelle sur lHome Trainer.
+ce qui rend son usage difficile et peu fiable pour une utilisation réelle sur l'Home Trainer.
 
 Il en est de même pour le capteur de conductivité de la peau.
 
 D’un point de vue logiciel, des améliorations pourraient être apportées au traitement des données, notamment :
-- un filtrage plus robuste, //alias chat qui a écrit jsp quoi mettre
+- un filtrage plus pertinent.
 - une personnalisation des seuils selon l’utilisateur,
 - une exploitation plus poussée des données après la séance.
 
