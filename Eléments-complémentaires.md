@@ -23,7 +23,7 @@ D’un point de vue logiciel, des améliorations pourraient être apportées au 
 
 ## Critique et limites du système
 
-La principale critique de notre système serai la fiabilité des capteurs.
+La principale critique de notre système est la fiabilité des capteurs.
 Le capteur de fréquence cardiaque, en particulier, nécessite :
 - une pression constante du doigt,
 - des conditions de luminosité favorables,
